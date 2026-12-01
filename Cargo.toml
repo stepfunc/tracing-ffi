@@ -9,7 +9,7 @@ members = [
 ]
 
 [workspace.dependencies]
-oo-bindgen = "0.8"
+oo-bindgen = { git = "https://github.com/stepfunc/oo_bindgen", branch = "0.9" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
