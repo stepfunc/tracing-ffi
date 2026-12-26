@@ -2,7 +2,6 @@ use std::ffi::CString;
 
 use tracing::span::{Attributes, Record};
 use tracing::{Event, Id, Metadata};
-use tracing_subscriber::fmt::time::{ChronoUtc, SystemTime};
 use tracing_subscriber::fmt::MakeWriter;
 
 use crate::ffi;
@@ -73,20 +72,11 @@ impl ffi::LoggingConfig {
                     ffi::LogOutputFormat::Json => Box::new(builder.json().finish()),
                 }
             }
-            ffi::TimeFormat::Rfc3339 => {
-                let builder = builder.with_timer(ChronoUtc::default());
-                match self.output_format() {
-                    ffi::LogOutputFormat::Text => Box::new(builder.finish()),
-                    ffi::LogOutputFormat::Json => Box::new(builder.json().finish()),
-                }
-            }
-            ffi::TimeFormat::System => {
-                let builder = builder.with_timer(SystemTime);
-                match self.output_format() {
-                    ffi::LogOutputFormat::Text => Box::new(builder.finish()),
-                    ffi::LogOutputFormat::Json => Box::new(builder.json().finish()),
-                }
-            }
+            // the default timer prints RFC 3339 in UTC
+            ffi::TimeFormat::Rfc3339 | ffi::TimeFormat::System => match self.output_format() {
+                ffi::LogOutputFormat::Text => Box::new(builder.finish()),
+                ffi::LogOutputFormat::Json => Box::new(builder.json().finish()),
+            },
         }
     }
 }
