@@ -78,10 +78,13 @@ fn define_time_format_enum(lib: &mut LibraryBuilder) -> BackTraced<EnumHandle> {
     let definition = lib
         .define_enum("time_format")?
         .push("none", "Don't format the timestamp as part of the message")?
-        .push("rfc_3339", "Format the time using RFC 3339")?
+        .push(
+            "rfc_3339",
+            "Format the time in UTC using RFC 3339, e.g. '2026-11-18T09:22:01.123456Z'",
+        )?
         .push(
             "system",
-            "Format the time in a human readable format e.g. 'Jun 25 14:27:12.955'",
+            "The same as {enum:time_format.rfc_3339}, kept for compatibility",
         )?
         .doc("Describes if and how the time will be formatted in log messages")?
         .build()?;
